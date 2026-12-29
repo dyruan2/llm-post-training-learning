@@ -13,12 +13,15 @@ records =   [
 #                 print(records[i]["text"])
 
 total = 0 
-i = 0 
+count = 0 
 for record in records:
     if record["score"] >= 0.7 :
-        i += 1
+        count += 1
         print(record["text"])
         total += record["score"]
-        
-average = total/i
-print(average)
+
+if count > 0:
+    average = total/count
+    print(average)
+else:
+    print("全部不合格")

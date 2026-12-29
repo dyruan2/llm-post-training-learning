@@ -21,16 +21,18 @@ records = [
 print("数据总量:",len(records))
 
 total = 0
-i = 0
+count = 0
 a = []
 for record in records:
     if record["score"] >= 0.7:
-        i += 1
+        count += 1
         total += record["score"]
     else:
         a.append(record["text"])
-
-print("合格数量:",i)
-print("合格率:",f"{i/len(records):.1%}")
-print("合格数据平均分:",total/i)
-print("不合格数据:",a)
+if count > 0:
+    print("合格数量:",count)
+    print("合格率:",f"{count/len(records):.1%}")
+    print("合格数据平均分:",total/count)
+    print("不合格数据:",a)
+else:
+    print("全部不合格")

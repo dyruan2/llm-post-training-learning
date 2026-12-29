@@ -1,13 +1,17 @@
 scores = [80, 90, 75, 88, 95, 60]
-total = sum(scores)
-average = total/len(scores)
-print(average)
+if len(scores)==0:
+    print("数据为空")
+else:
+    total = sum(scores)
+    average = total/len(scores)
+    print(average)
 
-score_min=min(scores)
-score_max=max(scores)
+    score_min=min(scores)
+    score_max=max(scores)
 
-print(score_min)
-print(score_max)
+    print(score_min)
+    print(score_max)
+
 # sum = 0
 # for score in scores:
 #     sum = sum +score
