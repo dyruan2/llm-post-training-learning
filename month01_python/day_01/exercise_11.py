@@ -29,10 +29,15 @@ for record in records:
         total += record["score"]
     else:
         a.append(record["text"])
-if count > 0:
-    print("合格数量:",count)
-    print("合格率:",f"{count/len(records):.1%}")
-    print("合格数据平均分:",total/count)
-    print("不合格数据:",a)
+
+if len(records) == 0:
+    print("数据为空")
 else:
-    print("全部不合格")
+    print("合格数量:", count)
+    print("合格率:", f"{count/len(records):.1%}")
+    print("不合格数据:", a)
+
+    if count > 0:
+        print("合格数据平均分:", total/count)
+    else:
+        print("没有合格数据，无法计算平均分")
