@@ -3,22 +3,27 @@
 # 使用 wrapper(*args, **kwargs)，返回 func 的执行结果。
 # 验收标准
 # 装饰一个两个参数的加法函数，确认返回值正确。
+from functools import wraps
 
-def log_executon(func):
+def log_execution(func):
 
+    @wraps(func)
     def wrapper(*args,**kwargs):
 
         print("开始执行")
 
-        print(func(*args,**kwargs))
+        result=func(*args,**kwargs)
 
         print("执行完成")
 
+        return result
+
     return wrapper
 
-@log_executon
+@log_execution
 def add(a,b):
     return a+b
 
 
-add(1,2)
+result=add(1,2)
+print("结果是",result)

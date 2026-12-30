@@ -5,11 +5,11 @@
 # 验收标准
 # 分别使用阈值 0.7 和 0.9 测试。
 
-def filter_records(records,threshold):
+def filter_records(records,threshold=0.7):
     k = []
     for record in records:
-        if record["score"] > threshold :
-            k.append(record["score"])
+        if record["score"] >= threshold :
+            k.append(record)
     return k
 
 records = [
@@ -17,4 +17,5 @@ records = [
     {"name":"b","score":0.9},
     {"name":"b","score":0.5}
 ]
-print(filter_records(records,0.7))
+print(filter_records(records))
+print(filter_records(records,0.4))

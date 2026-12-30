@@ -5,12 +5,8 @@
 # calculate_average(80, 90, 100) 应返回 90。
 def calculate_average(*args):
     if len(args) == 0:
-        print("参数为0")
-    else :
-        total = 0
-        for x in args:
-            total += x
-        return total/len(args)
+        raise ValueError("至少需要一个数字")
+    return sum(args)/len(args)
 
 
 print(calculate_average(80, 90, 100))

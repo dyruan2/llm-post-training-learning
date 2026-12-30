@@ -9,11 +9,13 @@ import time
 def timer(func):
 
     @wraps(func)
-    def train(*args):
+    def train(*args,**kwargs):
         start = time.time()
-        func(*args)
+        
+        result = func(*args,**kwargs)
         end = time.time()
-        return f"耗时：{end - start}"
+        print(f"耗时：{end - start}")
+        return result
     return train
 
 @timer
@@ -21,5 +23,8 @@ def train_model(epochs):
     for count in range(epochs):
         count += 1 
         print("train_model训练",count,"轮")
+    return "训练完成"
+
 
 print(train_model(3))
+print(train_model.__name__)

@@ -4,3 +4,5 @@ def calculate_reward(score,weight):
     return score*weight
 
 print(calculate_reward(0.8,2))
+print(calculate_reward(0.9,2))
+print(calculate_reward(1.5,2))

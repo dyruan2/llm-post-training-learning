@@ -7,5 +7,5 @@
 
 scores = [0.3, 0.8, 0.9, 0.4, 0.95]
 
-score1=list(filter(lambda x :x>0.7,scores))
+score1=list(filter(lambda x :x>=0.7,scores))
 print(score1)

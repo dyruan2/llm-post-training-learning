@@ -5,17 +5,8 @@
 # 能够正确输出四项配置。
 def show_config(**kwargs):
     for key,value in kwargs.items():
+        print(f"{key}:{value}")
 
-        if key == "model":
-            print("model:",value)
-        elif key == "learning_rate":
-            print("learning_rate:",value)
-        elif key == "batch_size":
-            print("batch_size:",value)
-        elif key == "epochs":
-            print("epochs:",value)
-        else :
-            print("不存在",key)
 
 
 show_config(model="Qwen",learning_rate = 1,batch_size = 1,epochs = 1)    

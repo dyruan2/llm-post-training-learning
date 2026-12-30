@@ -9,10 +9,10 @@
 
 def analyze_scores(scores):
     if len(scores) == 0:
-        print("空数据")
-    else:
-        average = sum(scores)/len(scores)
-        return average,max(scores),min(scores)
+        raise ValueError("成绩列表不能为空")
+    
+    average = sum(scores)/len(scores)
+    return average,max(scores),min(scores)
 
 scores=[80, 90, 70, 100]
 print(analyze_scores(scores))
